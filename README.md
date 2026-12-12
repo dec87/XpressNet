@@ -23,6 +23,7 @@ XpressNet.receive();                                       // call this in loop(
 
 XpressNet.getTrntInfo(byte FAdr_High, byte FAdr_Low);       // request turnout position
 XpressNet.setTrntPos(byte FAdr_High, byte FAdr_Low, byte Pos); // switch a turnout
+XpressNet.setPower(byte Power);                             // csNormal, csEmergencyStop, csTrackVoltageOff
 ```
 
 Implement these weak callbacks in your sketch to receive events:

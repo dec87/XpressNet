@@ -82,6 +82,11 @@
 #define XNetTimeoutMs 1000
 #endif
 
+// Stan centralki ustawiany przez setPower()
+#define csNormal			0x00	//praca normalna, napięcie w torach włączone
+#define csEmergencyStop		0x01	//zatrzymanie awaryjne lokomotyw, napięcie w torach zostaje
+#define csTrackVoltageOff	0x02	//napięcie w torach wyłączone
+
 typedef struct	//komenda w kolejce wysyłania
 {
 	uint8_t length;			//długość danych
@@ -100,6 +105,7 @@ class XpressNetClass
 
 	bool getTrntInfo (byte FAdr_High, byte FAdr_Low);		//zapytanie o położenie zwrotnicy
 	bool setTrntPos (byte FAdr_High, byte FAdr_Low, byte Pos);		//przełączenie zwrotnicy
+	bool setPower (byte Power);		//zmiana stanu centralki: csNormal, csEmergencyStop, csTrackVoltageOff
 
   // interfejs prywatny
   private:

@@ -249,6 +249,31 @@ bool XpressNetClass::setTrntPos(byte FAdr_High, byte FAdr_Low, byte Pos)
 	return XNetSendadd(setTrnt, 4);
 }
 
+//--------------------------------------------------------------------------------------------
+// Zmiana stanu centralki. false = nieznany stan lub brak miejsca w kolejce wysyłania
+bool XpressNetClass::setPower(byte Power)
+{
+	switch (Power)
+	{
+	case csNormal:
+	{ // wznowienie pracy
+		unsigned char resume[] = {0x21, 0x81, 0xA0};
+		return XNetSendadd(resume, 3);
+	}
+	case csEmergencyStop:
+	{ // zatrzymanie wszystkich lokomotyw
+		unsigned char stopLocos[] = {0x80, 0x80};
+		return XNetSendadd(stopLocos, 2);
+	}
+	case csTrackVoltageOff:
+	{ // wyłączenie napięcia w torach
+		unsigned char powerOff[] = {0x21, 0x80, 0xA1};
+		return XNetSendadd(powerOff, 3);
+	}
+	}
+	return false;
+}
+
 // Metody prywatne ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 //--------------------------------------------------------------------------------------------

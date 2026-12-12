@@ -9,6 +9,7 @@ start					KEYWORD2
 receive					KEYWORD2
 getTrntInfo				KEYWORD2
 setTrntPos				KEYWORD2
+setPower				KEYWORD2
 
 notifyXNetStatus			KEYWORD2
 notifyTrnt				KEYWORD2
